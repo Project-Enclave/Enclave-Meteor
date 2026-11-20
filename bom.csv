@@ -1,0 +1,32 @@
+ref,part,value/mpn,qty,function,interface/bus,status (have / to buy / optional),supplier (india),unit price inr,link,notes
+A1,TP4056 charger/protection module,TP4056 Protected Module,1,Single-cell Li-ion charging and output protection,Power,to buy,,TBD,,Schematic footprint is blank; PCB assigns Meteor_Modules:TP4056_Protected_Module_USB_C. Confirm module/footprint match before assembly.
+BT1,Battery cell and holder,Battery_Cell,1,Single-cell battery source,Power,to buy,,TBD,,Schematic footprint Battery:BatteryHolder_Keystone_1042_1x18650; cell chemistry/capacity/MPN TBD; verify the cell matches the holder and charger.
+C1;C8-C9,Capacitor,10uF / 10 µF,3,Supply decoupling/bypass,Power,to buy,,TBD,,Footprint Capacitor_SMD:C_0805_2012Metric; schematic uses both 10uF and 10 µF text formats.
+C2;C4-C7;C10-C11,Capacitor,100nF,7,Local decoupling/bypass,Power,to buy,,TBD,,Footprint Capacitor_SMD:C_0805_2012Metric.
+C3,Capacitor,47uF,1,Bulk supply capacitor,Power,to buy,,TBD,,Footprint Capacitor_SMD:C_1206_3216Metric; voltage rating TBD.
+D1-D2,LED,LED,2,Status indicators,GPIO,to buy,,TBD,,Footprint LED_THT:LED_D5.0mm_Horizontal_O3.81mm_Z15.0mm; color TBD.
+J1-J2,15-pin socket headers,Conn_01x15_Socket,2,ESP32 DevKit connection,GPIO/power,to buy,,TBD,,Footprint Connector_PinSocket_2.54mm:PinSocket_1x15_P2.54mm_Vertical; the ESP32 board itself is not a schematic component and exact DevKit variant/pin mapping is TODO.
+J3-J4,8-pin headers,Conn_01x08_Socket,2,LoRa module connector,SPI/GPIO/power,to buy,,TBD,,Footprint Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical despite socket symbol value; verify mating arrangement. Ra-02 module is separately listed as planned.
+J5,microSD card socket,Micro_SD_Card_Det_Hirose_DM3AT,1,Store-and-forward card interface,SPI,to buy,,TBD,,Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5; card is a separate planned line.
+J6,4-pin socket header,Conn_01x04_Socket,1,External display connector,I2C/power,optional,,TBD,,Footprint Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical; display model/address and retain/drop decision are TODO.
+J7,6-pin socket header,Conn_01x06_Socket,1,Audio/microphone module connector,I2S/power,optional,,TBD,,Footprint Connector_PinSocket_2.54mm:PinSocket_1x06_P2.54mm_Vertical; audio is not in the current core hardware list.
+J8,7-pin socket header,Conn_01x07_Socket,1,Audio amplifier connector,I2S/GPIO/power,optional,,TBD,,Footprint Connector_PinSocket_2.54mm:PinSocket_1x07_P2.54mm_Vertical; amplifier module is not in the current core hardware list.
+J10,2-pin socket header,Conn_01x02_Socket,1,Speaker connector,Audio,optional,,TBD,,Footprint Connector_PinSocket_2.54mm:PinSocket_1x02_P2.54mm_Vertical; audio is not in the current core hardware list.
+J11,15-pin pin header,Conn_01x15_Pin,1,Expansion/accessory header,GPIO/power,optional,,TBD,,Footprint Connector_PinHeader_2.54mm:PinHeader_1x15_P2.54mm_Vertical; exact use/pin map is TODO.
+J12-J15,Single-pin socket headers,VIN-/VIN+/VOUT+/VOUT-,4,Converter input/output connections,Power,to buy,,TBD,,Footprint Connector_PinSocket_2.54mm:PinSocket_1x01_P2.54mm_Vertical; these connectors are in the schematic but absent from the current PCB.
+R1-R3;R7-R9,Resistor,10k,6,Bias/pull-up or divider role; confirm nets,Various,to buy,,TBD,,Footprint Resistor_SMD:R_0805_2012Metric; do not assume these are the planned ST25 GPO pull-up.
+R4,Resistor,100K,1,VBAT_SENSE divider/bias,Power/ADC,to buy,,TBD,,Footprint Resistor_SMD:R_0805_2012Metric; verify divider ratio and ESP32 ADC range.
+R5-R6,Resistor,4.7k,2,I2C pull-ups,I2C,to buy,,TBD,,Footprint Resistor_SMD:R_0805_2012Metric; verify parallel pull-up strength with connected modules.
+R10-R11,Resistor,330,2,LED current limiting,GPIO,to buy,,TBD,,Footprint Resistor_SMD:R_0805_2012Metric.
+R12,Resistor,50k,1,VBAT_SENSE divider/bias,Power/ADC,to buy,,TBD,,Footprint Resistor_SMD:R_0805_2012Metric; verify divider ratio and ESP32 ADC range.
+U1,nRF24L01 breakout,NRF24L01_Breakout,1,2.4 GHz node radio,SPI/GPIO,to buy,,TBD,,Footprint RF_Module:nRF24L01_Breakout.
+U2,Quad tri-state buffer,74HC125,1,SPI/bus signal buffering,SPI,to buy,,TBD,,Footprint Package_DIP:DIP-14_W7.62mm; symbol units A-E are one physical IC.
+U3,I2C I/O expander,MCP23017x-x-SO,1,16-bit GPIO expansion,I2C,to buy,,TBD,,Footprint Package_SO:SOIC-28W_7.5x17.9mm_P1.27mm; address depends on A2:A0.
+U4,GNSS module,MAX-M10S,1,GNSS position/time source,UART/I2C,optional,,TBD,,Footprint RF_GPS:ublox_MAX; present in schematic but omitted from current core hardware decisions. GPS retain/drop is TODO; antenna not listed.
+U5 (proposed),ESP32 DevKit,Exact board/MPN TBD,1,Main MCU; BLE/SoftAP/ESP-NOW,GPIO/BLE/Wi-Fi,to buy,,TBD,,Not a schematic reference today; J1/J2 are headers. Confirm exact DevKit and connector/GPIO mapping.
+U6 (proposed),LoRa module,Ra-02 SX1278,1,LoRa node link,SPI/GPIO,to buy,,TBD,,Not a schematic component today; J3/J4 are generic headers. Frequency variant and antenna TBD.
+M1 (planned),microSD card,Capacity/MPN TBD,1,Store-and-forward message queue,SPI,to buy,,TBD,,J5 socket is present; select card capacity/endurance and filesystem.
+PM1 (planned),Boost converter module,MT3608,1,Power conversion,Power,to buy,,TBD,,Not a component in the schematic/PCB. MT3608 is boost-only; confirm rail target/topology before ordering for a 3.3 V system.
+NFC1 (proposed),Dynamic NFC tag breakout,Adafruit 4701 ST25DV16K,1,Phone tap-to-pair/bootstrap,I2C/GPO,to buy,The Engineer Store,₹450.50 + 18% GST (₹531.59 incl.),https://www.theengineerstore.in/products/adafruit-4701-st25dv16k-i2c-rfid-eeprom-breakout-stemma-qt-qwiic,User-specified V1 breakout; current product listing shows ₹450.50 before GST. Onboard trace antenna; not in schematic yet.
+R13 (proposed),Resistor,SMD 10k 0805,1,ST25DV GPO pull-up to 3.3 V,GPIO33,to buy,,TBD,,Proposed reference only; 10k pull-up is a new wiring decision and is not in schematic. Confirm no GPIO33/GPS_PPS conflict.
+RC522 (optional),NFC reader module,RC522 / MFRC522 board TBD,1,Separate reader role undecided,SPI,optional,,TBD,,Keep out of the core BOM; decide whether it has a separate reader role or drop it.
