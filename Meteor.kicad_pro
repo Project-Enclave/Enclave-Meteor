@@ -263,7 +263,24 @@
     "equivalence_files": []
   },
   "erc": {
-    "erc_exclusions": [],
+    "erc_exclusions": [
+      [
+        "pin_not_connected|152400|1778000|a1ad9c88-f0b7-429f-88e7-ec94b6396e3a|00000000-0000-0000-0000-000000000000|/a08aa367-c1b5-40c0-859b-52a4be1abc73|/a08aa367-c1b5-40c0-859b-52a4be1abc73|",
+        "this looks okay"
+      ],
+      [
+        "pin_to_pin|685800|1828800|62c56ac6-3e8b-49b2-87da-5c223ce00c4f|27170f09-3a7a-4d3d-ad5d-4c359f21416c|/a08aa367-c1b5-40c0-859b-52a4be1abc73|/a08aa367-c1b5-40c0-859b-52a4be1abc73|/a08aa367-c1b5-40c0-859b-52a4be1abc73",
+        "user error, its fine"
+      ],
+      [
+        "power_pin_not_driven|1003300|1917700|ef5a5f8c-1a8d-4ca3-8b08-bb6dd8b4228e|00000000-0000-0000-0000-000000000000|/a08aa367-c1b5-40c0-859b-52a4be1abc73|/a08aa367-c1b5-40c0-859b-52a4be1abc73|",
+        ""
+      ],
+      [
+        "power_pin_not_driven|571500|533400|a22be2c1-480c-4bb7-9ede-b8f409f3e9db|00000000-0000-0000-0000-000000000000|/a08aa367-c1b5-40c0-859b-52a4be1abc73|/a08aa367-c1b5-40c0-859b-52a4be1abc73|",
+        "it goes to the esp32 gnd pin"
+      ]
+    ],
     "meta": {
       "version": 0
     },
@@ -615,12 +632,42 @@
           "label": "Datasheet",
           "name": "Datasheet",
           "show": true
+        },
+        {
+          "group_by": false,
+          "label": "Sim.Type",
+          "name": "Sim.Type",
+          "show": true
+        },
+        {
+          "group_by": false,
+          "label": "Description",
+          "name": "Description",
+          "show": true
+        },
+        {
+          "group_by": false,
+          "label": "Sim.Pins",
+          "name": "Sim.Pins",
+          "show": true
+        },
+        {
+          "group_by": false,
+          "label": "#",
+          "name": "${ITEM_NUMBER}",
+          "show": true
+        },
+        {
+          "group_by": false,
+          "label": "Sim.Device",
+          "name": "Sim.Device",
+          "show": true
         }
       ],
       "filter_string": "",
       "group_symbols": true,
       "include_excluded_from_bom": true,
-      "name": "Default Editing",
+      "name": "",
       "sort_asc": true,
       "sort_field": "Reference"
     },
@@ -665,7 +712,7 @@
         "uuid": "a08aa367-c1b5-40c0-859b-52a4be1abc73"
       }
     ],
-    "used_designators": "#FLG3-4,#PWR6-59,A1,BT1,C1-11,D1-2,J3-4,J8-12,LS1,R1-12,SW1-2,U2-5,batt_+1,batt_\\-1,in_+1-3,in_\\-1,out_+1,out_\\-1",
+    "used_designators": "#FLG3-4,#PWR6-73,A1,BT1,C1-13,D1-2,H1-6,J3-4,J8-16,LS1,R1-15,SW1-2,TP1,U2-5,batt_+1,batt_\\-1,in_+1-3,in_\\-1,out_+1,out_\\-1",
     "variants": []
   },
   "sheets": [
